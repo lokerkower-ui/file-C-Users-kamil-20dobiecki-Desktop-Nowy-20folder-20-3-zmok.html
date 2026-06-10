@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skaner QR</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#111;
+    color:white;
+    text-align:center;
+    margin:0;
+}
+
+nav{
+    background:#222;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+}
+
+#reader{
+    width:400px;
+    max-width:95%;
+    margin:30px auto;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    word-break:break-all;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#">Start</a>
+    <a href="#">Skanuj QR</a>
+    <a href="#">Kontakt</a>
+</nav>
+
+<h1>Skaner QR</h1>
+
+<button id="startBtn">Włącz kamerę</button>
+
+<div id="reader"></div>
+
+<div id="result">Oczekiwanie na skan...</div>
+
+<script>
+document.getElementById("startBtn").addEventListener("click", () => {
+
+    const scanner = new Html5Qrcode("reader");
+
+    Html5Qrcode.getCameras()
+        .then(cameras => {
+            if (cameras && cameras.length) {
+
+                scanner.start(
+                    cameras[0].id,
+                    {
+                        fps: 10,
+                        qrbox: 250
+                    },
+                    (decodedText) => {
+                        document.getElementById("result").innerHTML =
+                            "Zeskanowano:<br><b>" + decodedText + "</b>";
+                    },
+                    (error) => {
+                        // ignoruj błędy odczytu
+                    }
+                );
+            }
+        })
+        .catch(err => {
+            alert("Brak dostępu do kamery: " + err);
+        });
+
+});
+</script>
+
+</body>
+</html>
